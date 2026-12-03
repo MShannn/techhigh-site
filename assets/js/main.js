@@ -178,7 +178,7 @@
   // Interactive diamond network background
   const canvas = document.getElementById("net");
   const ctx = canvas.getContext("2d");
-  const COLORS = [[124, 92, 255], [34, 211, 238], [167, 139, 250], [244, 114, 182]];
+  const COLORS = [[47, 179, 191], [63, 191, 201], [92, 214, 226], [31, 154, 166]];
   const LINK = 130 * 130;   // particle-to-particle link distance²
   const REACH = 190;        // cursor influence radius
   const mouse = { x: 0, y: 0, active: false };
@@ -247,7 +247,7 @@
         const d = dx * dx + dy * dy;
         if (d < LINK) {
           const boost = Math.max(pts[i].glow, pts[j].glow);
-          ctx.strokeStyle = `rgba(124, 140, 255, ${(0.18 + boost * 0.5) * (1 - d / LINK)})`;
+          ctx.strokeStyle = `rgba(47, 179, 191, ${(0.28 + boost * 0.5) * (1 - d / LINK)})`;
           ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
         }
       }
@@ -259,15 +259,15 @@
         const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         if (d < REACH * 1.2) {
           const g = ctx.createLinearGradient(mouse.x, mouse.y, p.x, p.y);
-          g.addColorStop(0, `rgba(34, 211, 238, ${0.55 * (1 - d / (REACH * 1.2))})`);
+          g.addColorStop(0, `rgba(47, 179, 191, ${0.55 * (1 - d / (REACH * 1.2))})`);
           g.addColorStop(1, `rgba(${p.c}, 0)`);
           ctx.strokeStyle = g;
           ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(p.x, p.y); ctx.stroke();
         }
       }
       const halo = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 120);
-      halo.addColorStop(0, "rgba(124, 92, 255, .22)");
-      halo.addColorStop(1, "rgba(124, 92, 255, 0)");
+      halo.addColorStop(0, "rgba(47, 179, 191, .2)");
+      halo.addColorStop(1, "rgba(47, 179, 191, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 120, 0, Math.PI * 2); ctx.fill();
     }
@@ -278,7 +278,7 @@
     ripples = ripples.filter((r) => r.life > 0);
     for (const r of ripples) {
       r.r += 6; r.life -= 0.025;
-      ctx.strokeStyle = `rgba(34, 211, 238, ${r.life * 0.6})`;
+      ctx.strokeStyle = `rgba(47, 179, 191, ${r.life * 0.6})`;
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
     }
