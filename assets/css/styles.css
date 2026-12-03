@@ -214,6 +214,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; }
 .panel[hidden] { display: none; }
 .panel { animation: fade-up .5s ease; }
 .panel__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.panel__top:not(:has(.panel__art)) { grid-template-columns: minmax(0, 1fr); }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
 .tag { display: inline-block; font-size: 13px; color: var(--cyan); background: rgba(34, 211, 238, .1); border: 1px solid rgba(34, 211, 238, .25); padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
 .panel h3 { font-size: 36px; }
