@@ -596,7 +596,6 @@ h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; }
 .tabs .tabs__cat[aria-pressed="true"] { background: #283d52; color: #fff; }
 .tabs__count { font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
 .tabs__cat[aria-pressed="true"] .tabs__count { background: rgba(255, 255, 255, .16); color: #fff; }
-.tabs__ur { font-size: 14px; opacity: .8; }
 
 .tabs__group { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 220px)); justify-content: center; gap: 10px; max-width: none; }
 .tabs__group[hidden] { display: none; }
