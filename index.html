@@ -199,42 +199,44 @@
         </header>
 
         <div class="tabs reveal">
-          <div class="tabs__group" role="tablist" aria-label="Business platforms">
-            <span class="tabs__label">Business platforms</span>
-            <button role="tab" aria-selected="true" aria-controls="p-rentacar" id="t-rentacar">Rentacar</button>
-            <button role="tab" aria-selected="false" aria-controls="p-rotadesk" id="t-rotadesk" tabindex="-1">RotaDesk</button>
-            <button role="tab" aria-selected="false" aria-controls="p-keyvane" id="t-keyvane" tabindex="-1">Keyvane</button>
-            <button role="tab" aria-selected="false" aria-controls="p-phonelock" id="t-phonelock" tabindex="-1">PhoneLock</button>
-            <button role="tab" aria-selected="false" aria-controls="p-corplogbook" id="t-corplogbook" tabindex="-1">CorpLogbook</button>
+          <div class="tabs__cats" aria-label="Product groups">
+            <button type="button" class="tabs__cat" data-group="g-business-platforms" aria-pressed="true">Business platforms <span class="tabs__count">5</span></button>
+            <button type="button" class="tabs__cat" data-group="g-mobile-apps" aria-pressed="false">Mobile apps <span class="tabs__count">7</span></button>
+            <button type="button" class="tabs__cat" data-group="g-games" aria-pressed="false">Games <span class="tabs__count">4</span></button>
+            <button type="button" class="tabs__cat" data-group="g-apps-for-pakistan" aria-pressed="false">Apps for Pakistan <span class="tabs__ur" lang="ur">اردو</span> <span class="tabs__count">9</span></button>
           </div>
-          <div class="tabs__group" role="tablist" aria-label="Mobile apps">
-            <span class="tabs__label">Mobile apps</span>
-            <button role="tab" aria-selected="false" aria-controls="p-gogirl" id="t-gogirl" tabindex="-1">GoGirl</button>
-            <button role="tab" aria-selected="false" aria-controls="p-salah" id="t-salah" tabindex="-1">Salah</button>
-            <button role="tab" aria-selected="false" aria-controls="p-scanner" id="t-scanner" tabindex="-1">Halal Scanner</button>
-            <button role="tab" aria-selected="false" aria-controls="p-kids" id="t-kids" tabindex="-1">DeenDost Kids</button>
-            <button role="tab" aria-selected="false" aria-controls="p-qr" id="t-qr" tabindex="-1">QR Scanner</button>
-            <button role="tab" aria-selected="false" aria-controls="p-expense" id="t-expense" tabindex="-1">Expense Manager</button>
-            <button role="tab" aria-selected="false" aria-controls="p-namaz" id="t-namaz" tabindex="-1">Namaz with Imam</button>
+          <div class="tabs__group" role="tablist" aria-label="Business platforms" id="g-business-platforms">
+            <button role="tab" aria-selected="true" aria-controls="p-rentacar" id="t-rentacar"><img src="assets/products/rentacar-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Rentacar</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-rotadesk" id="t-rotadesk" tabindex="-1"><img src="assets/products/rotadesk-icon.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>RotaDesk</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-keyvane" id="t-keyvane" tabindex="-1"><img src="assets/products/keyvane-icon.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Keyvane</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-phonelock" id="t-phonelock" tabindex="-1"><img src="assets/products/phonelock-icon.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>PhoneLock</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-corplogbook" id="t-corplogbook" tabindex="-1"><img src="assets/products/corplogbook-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>CorpLogbook</span></button>
           </div>
-          <div class="tabs__group" role="tablist" aria-label="Games">
-            <span class="tabs__label">Games</span>
-            <button role="tab" aria-selected="false" aria-controls="p-smash" id="t-smash" tabindex="-1">Crackle Yard</button>
-            <button role="tab" aria-selected="false" aria-controls="p-pals" id="t-pals" tabindex="-1">Dino Puzzle Pals</button>
-            <button role="tab" aria-selected="false" aria-controls="p-trails" id="t-trails" tabindex="-1">Dino Trails</button>
-            <button role="tab" aria-selected="false" aria-controls="p-chess" id="t-chess" tabindex="-1">Chess Arena</button>
+          <div class="tabs__group" role="tablist" aria-label="Mobile apps" id="g-mobile-apps" hidden>
+            <button role="tab" aria-selected="false" aria-controls="p-gogirl" id="t-gogirl" tabindex="-1"><img src="assets/products/gogirl-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>GoGirl</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-salah" id="t-salah" tabindex="-1"><img src="assets/shots/salah-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Salah</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-scanner" id="t-scanner" tabindex="-1"><img src="assets/shots/scanner-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Halal Scanner</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-kids" id="t-kids" tabindex="-1"><img src="assets/shots/kids-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>DeenDost Kids</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-qr" id="t-qr" tabindex="-1"><img src="assets/products/qrscanner-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>QR Scanner</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-expense" id="t-expense" tabindex="-1"><img src="assets/products/expense-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Expense Manager</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-namaz" id="t-namaz" tabindex="-1"><img src="namaz-with-imam/icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Namaz with Imam</span></button>
           </div>
-          <div class="tabs__group" role="tablist" aria-label="Apps for Pakistan">
-            <span class="tabs__label">Apps for Pakistan · اردو</span>
-            <button role="tab" aria-selected="false" aria-controls="p-dukaan" id="t-dukaan" tabindex="-1">Dukaan</button>
-            <button role="tab" aria-selected="false" aria-controls="p-dhaba" id="t-dhaba" tabindex="-1">Dhaba</button>
-            <button role="tab" aria-selected="false" aria-controls="p-shifa" id="t-shifa" tabindex="-1">Shifa</button>
-            <button role="tab" aria-selected="false" aria-controls="p-taleem" id="t-taleem" tabindex="-1">Taleem</button>
-            <button role="tab" aria-selected="false" aria-controls="p-kiraya" id="t-kiraya" tabindex="-1">Kiraya</button>
-            <button role="tab" aria-selected="false" aria-controls="p-karigar" id="t-karigar" tabindex="-1">Karigar</button>
-            <button role="tab" aria-selected="false" aria-controls="p-thok" id="t-thok" tabindex="-1">Thok</button>
-            <button role="tab" aria-selected="false" aria-controls="p-rozgar" id="t-rozgar" tabindex="-1">Rozgar</button>
-            <button role="tab" aria-selected="false" aria-controls="p-qarz" id="t-qarz" tabindex="-1">Qarz</button>
+          <div class="tabs__group" role="tablist" aria-label="Games" id="g-games" hidden>
+            <button role="tab" aria-selected="false" aria-controls="p-smash" id="t-smash" tabindex="-1"><img src="assets/products/smashyard-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Crackle Yard</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-pals" id="t-pals" tabindex="-1"><img src="dino-puzzle-pals/icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dino Puzzle Pals</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-trails" id="t-trails" tabindex="-1"><img src="dino-trails/icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dino Trails</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-chess" id="t-chess" tabindex="-1"><img src="assets/products/chessarena-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Chess Arena</span></button>
+          </div>
+          <div class="tabs__group" role="tablist" aria-label="Apps for Pakistan" id="g-apps-for-pakistan" hidden>
+            <button role="tab" aria-selected="false" aria-controls="p-dukaan" id="t-dukaan" tabindex="-1"><img src="assets/products/dukaan-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dukaan</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-dhaba" id="t-dhaba" tabindex="-1"><img src="assets/products/dhaba-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dhaba</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-shifa" id="t-shifa" tabindex="-1"><img src="assets/products/shifa-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Shifa</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-taleem" id="t-taleem" tabindex="-1"><img src="assets/products/taleem-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Taleem</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-kiraya" id="t-kiraya" tabindex="-1"><img src="assets/products/kiraya-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Kiraya</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-karigar" id="t-karigar" tabindex="-1"><img src="assets/products/karigar-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Karigar</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-thok" id="t-thok" tabindex="-1"><img src="assets/products/thok-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Thok</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-rozgar" id="t-rozgar" tabindex="-1"><img src="assets/products/rozgar-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Rozgar</span></button>
+            <button role="tab" aria-selected="false" aria-controls="p-qarz" id="t-qarz" tabindex="-1"><img src="assets/products/qarz-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Qarz</span></button>
           </div>
         </div>
 

@@ -85,6 +85,12 @@
 
   // Product tabs (with arrow-key support)
   const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const cats = [...document.querySelectorAll(".tabs__cat")];
+  // Only the group of the chosen product is shown; its category is marked.
+  const showGroup = (groupId) => {
+    document.querySelectorAll(".tabs__group").forEach((g) => { g.hidden = g.id !== groupId; });
+    cats.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.group === groupId)));
+  };
   const selectTab = (tab) => {
     tabs.forEach((t) => {
       const on = t === tab;
@@ -92,7 +98,15 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
+    const group = tab.closest(".tabs__group");
+    if (group) showGroup(group.id);
   };
+  cats.forEach((cat) => {
+    cat.addEventListener("click", () => {
+      const first = document.querySelector(`#${cat.dataset.group} [role="tab"]`);
+      if (first) selectTab(first);
+    });
+  });
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => selectTab(tab));
     tab.addEventListener("keydown", (e) => {
