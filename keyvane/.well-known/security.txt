@@ -1,5 +1,5 @@
-# Keyvane / TechHigh security contact (RFC 9116)
-# Keyvane is an end-to-end encrypted credential vault. We cannot read vaults;
+# Keystill / TechHigh security contact (RFC 9116)
+# Keystill is an end-to-end encrypted credential vault. We cannot read vaults;
 # please do not send vault contents, passwords or Secret Keys in a report.
 
 Contact: mailto:security@techhigh.co.uk

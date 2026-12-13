@@ -1,26 +1,26 @@
-/* Keyvane website — "Indigo Aurora" (docs/brand.md)
+/* Keyvane website — "Still Water" (docs/brand.md)
    Dark is the default; light follows prefers-color-scheme. */
 
 :root {
   color-scheme: dark light;
-  --bg: #0E0B1F;
-  --surface: #17132E;
-  --surface-high: #211B3F;
-  --border: #2E2754;
-  --text: #ECEBFF;
-  --muted: #A9A5CF;
-  --primary: #6366F1;
-  --primary-text: #A5A7FF;
-  --cyan: #22D3EE;
-  --cyan-text: #22D3EE;      /* eyebrows: passes 4.5:1 on dark; overridden for light */
+  --bg: #0C1614;
+  --surface: #13211E;
+  --surface-high: #1B2D29;
+  --border: #274139;
+  --text: #E6F2EE;
+  --muted: #A0BAB2;
+  --primary: #2E9C87;
+  --primary-text: #A8DCCB;
+  --cyan: #9ADFC4;
+  --cyan-text: #9ADFC4;      /* eyebrows: passes 4.5:1 on dark; overridden for light */
   --warning-text: #F59E0B;
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #F43F5E;
-  --aurora: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
-  --aurora-text: linear-gradient(90deg, #8B8DF8 0%, #22D3EE 100%);
+  --aurora: linear-gradient(135deg, #2E9C87 0%, #6FBF9F 100%);
+  --aurora-text: linear-gradient(90deg, #5CC0A6 0%, #9ADFC4 100%);
   --glow-strength: 0.30;
-  --shadow: 0 12px 40px rgba(99, 102, 241, 0.25);
+  --shadow: 0 12px 40px rgba(46, 156, 135, 0.25);
   --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 16px;
@@ -31,20 +31,20 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #F6F6FC;
+    --bg: #F3F7F5;
     --surface: #FFFFFF;
-    --surface-high: #EEEEF8;
-    --border: #E1E0F0;
-    --text: #15122B;
-    --muted: #5B5880;
-    --primary: #4F46E5;
-    --primary-text: #4F46E5;
-    --cyan: #06B6D4;
-    --cyan-text: #0E7490;      /* darker cyan for small text on light backgrounds */
+    --surface-high: #E8F1ED;
+    --border: #D5E3DD;
+    --text: #10211C;
+    --muted: #4C6760;
+    --primary: #1F7A69;
+    --primary-text: #1F7A69;
+    --cyan: #6FBF9F;
+    --cyan-text: #1D6B5C;      /* darker cyan for small text on light backgrounds */
     --warning-text: #B45309;
-    --aurora-text: linear-gradient(90deg, #4F46E5 0%, #0891B2 100%);
+    --aurora-text: linear-gradient(90deg, #1F7A69 0%, #2A8F7A 100%);
     --glow-strength: 0.16;
-    --shadow: 0 12px 40px rgba(79, 70, 229, 0.18);
+    --shadow: 0 12px 40px rgba(31, 122, 105, 0.18);
   }
 }
 
@@ -297,9 +297,9 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
 .btn-primary {
   background: var(--aurora);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.30);
+  box-shadow: 0 6px 20px rgba(46, 156, 135, 0.30);
 }
-.btn-primary:hover { box-shadow: 0 10px 28px rgba(99, 102, 241, 0.40); }
+.btn-primary:hover { box-shadow: 0 10px 28px rgba(46, 156, 135, 0.40); }
 
 .btn-secondary {
   background: var(--surface);
@@ -396,12 +396,12 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
 .hero::before {
   width: 420px; height: 420px;
   top: -160px; left: -120px;
-  background: radial-gradient(circle, rgba(99, 102, 241, var(--glow-strength)) 0%, rgba(99, 102, 241, 0) 70%);
+  background: radial-gradient(circle, rgba(46, 156, 135, var(--glow-strength)) 0%, rgba(46, 156, 135, 0) 70%);
 }
 .hero::after {
   width: 460px; height: 460px;
   bottom: -180px; right: -140px;
-  background: radial-gradient(circle, rgba(6, 182, 212, calc(var(--glow-strength) * 0.8)) 0%, rgba(6, 182, 212, 0) 70%);
+  background: radial-gradient(circle, rgba(111, 191, 159, calc(var(--glow-strength) * 0.8)) 0%, rgba(111, 191, 159, 0) 70%);
 }
 .hero .container { position: relative; z-index: 1; }
 
@@ -805,12 +805,12 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
 .device-mac {
   border-radius: 12px; overflow: hidden;
   border: 1px solid var(--border);
-  background: #0E0B1F;
-  box-shadow: 0 30px 80px rgba(14, 11, 31, 0.45), var(--shadow);
+  background: #0C1614;
+  box-shadow: 0 30px 80px rgba(12, 22, 20, 0.45), var(--shadow);
   transform: perspective(1600px) rotateY(-6deg) rotateX(2deg);
   transform-origin: left center;
 }
-.window-bar { display: flex; gap: 6px; padding: 9px 12px; background: #17132E; border-bottom: 1px solid #2E2754; }
+.window-bar { display: flex; gap: 6px; padding: 9px 12px; background: #13211E; border-bottom: 1px solid #274139; }
 .window-bar span { width: 10px; height: 10px; border-radius: 50%; background: #F43F5E; }
 .window-bar span:nth-child(2) { background: #F59E0B; }
 .window-bar span:nth-child(3) { background: #10B981; }
@@ -818,8 +818,8 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
 .device-phone {
   position: absolute; right: -4%; bottom: 0; width: 30%;
   border-radius: 22px; overflow: hidden;
-  border: 5px solid #211B3F;
-  box-shadow: 0 24px 60px rgba(14, 11, 31, 0.55);
+  border: 5px solid #1B2D29;
+  box-shadow: 0 24px 60px rgba(12, 22, 20, 0.55);
   animation: kv-float 6s ease-in-out infinite;
 }
 @keyframes kv-float { 50% { transform: translateY(-10px); } }
@@ -851,7 +851,7 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
 }
 .gallery img {
   border-radius: 20px; border: 1px solid var(--border);
-  box-shadow: 0 16px 40px rgba(14, 11, 31, 0.35);
+  box-shadow: 0 16px 40px rgba(12, 22, 20, 0.35);
   transition: transform 0.2s ease;
 }
 .gallery figure:hover img { transform: translateY(-4px); }
@@ -868,7 +868,7 @@ th { font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: 
   padding: 3rem 1.25rem;
   border-radius: 24px; border: 1px solid var(--border);
   background:
-    radial-gradient(600px 240px at 50% 0%, rgba(99, 102, 241, var(--glow-strength)), transparent 70%),
+    radial-gradient(600px 240px at 50% 0%, rgba(46, 156, 135, var(--glow-strength)), transparent 70%),
     var(--surface);
   box-shadow: var(--shadow);
 }

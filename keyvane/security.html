@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Security and Encryption – Keyvane Password Manager</title>
-  <meta name="description" content="How Keyvane protects your vault: Argon2id with a 160-bit Secret Key, XChaCha20-Poly1305 on your device, threat model and responsible disclosure.">
+  <title>Security and Encryption – Keystill Password Manager</title>
+  <meta name="description" content="How Keystill protects your vault: Argon2id with a 160-bit Secret Key, XChaCha20-Poly1305 on your device, threat model and responsible disclosure.">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0E0B1F" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F6F6FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F7F5" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Keyvane by TechHigh">
-  <meta property="og:title" content="Security and Encryption – Keyvane Password Manager">
-  <meta property="og:description" content="How Keyvane protects your vault: Argon2id with a 160-bit Secret Key, XChaCha20-Poly1305 on your device, threat model and responsible disclosure.">
+  <meta property="og:site_name" content="Keystill by TechHigh">
+  <meta property="og:title" content="Security and Encryption – Keystill Password Manager">
+  <meta property="og:description" content="How Keystill protects your vault: Argon2id with a 160-bit Secret Key, XChaCha20-Poly1305 on your device, threat model and responsible disclosure.">
   <meta property="og:url" content="https://techhigh.co.uk/keyvane/security.html">
   <meta property="og:image" content="https://techhigh.co.uk/keyvane/assets/img/og.jpg">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TechHigh", "item": "https://techhigh.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Keyvane", "item": "https://techhigh.co.uk/keyvane/"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://techhigh.co.uk/keyvane/security.html"}]}
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TechHigh", "item": "https://techhigh.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Keystill", "item": "https://techhigh.co.uk/keyvane/"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://techhigh.co.uk/keyvane/security.html"}]}
   </script>
   <link rel="canonical" href="https://techhigh.co.uk/keyvane/security.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js"></script>
 </head>
@@ -30,7 +32,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Keyvane</a>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Keystill</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span class="nav-toggle-bar" aria-hidden="true"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -50,7 +52,7 @@
     <div class="container">
       <header class="page-head">
         <span class="eyebrow">Security</span>
-        <h1>How Keyvane protects your vault</h1>
+        <h1>How Keystill protects your vault</h1>
         <p>Plain words first, the specification second. Everything here is implemented identically in the app and the browser extension, and checked against shared test vectors.</p>
       </header>
 
@@ -130,22 +132,22 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
         <p>Sync merges by record: a record on one side only is kept; the newer version of the same record wins and the older one goes into that item's history, so nothing is lost. Uploads use the provider's revision tag, so a newer remote file is merged, never overwritten.</p>
 
         <h2 id="icloud-keychain">The iCloud Keychain trade-off</h2>
-        <p>On iPhone, iPad and Mac, Keyvane also saves your Secret Key in your iCloud Keychain, which Apple end-to-end encrypts. That is why a new Apple device only asks for your master password. It is a convenience with a real cost, and we want you to know exactly what it is:</p>
+        <p>On iPhone, iPad and Mac, Keystill also saves your Secret Key in your iCloud Keychain, which Apple end-to-end encrypts. That is why a new Apple device only asks for your master password. It is a convenience with a real cost, and we want you to know exactly what it is:</p>
         <ul>
           <li>Someone who gets your vault file <em>and</em> gets into your iCloud Keychain (your Apple ID plus a trusted device or its passcode) holds your Secret Key. Between them and your vault there is then only your master password and Argon2id — the same protection as a password-only design.</li>
           <li>Everyone else, including your storage provider, anyone who steals the vault file on its own, and TechHigh, still faces the full 160-bit Secret Key.</li>
-          <li>So on Apple devices, a <strong>strong master password</strong> and a well-protected Apple account (two-factor authentication, a strong device passcode) matter more. Keyvane has no separate switch for this; if iCloud Keychain is turned off in your Apple account settings, the Secret Key is kept only on the device and on your Emergency Kit.</li>
+          <li>So on Apple devices, a <strong>strong master password</strong> and a well-protected Apple account (two-factor authentication, a strong device passcode) matter more. Keystill has no separate switch for this; if iCloud Keychain is turned off in your Apple account settings, the Secret Key is kept only on the device and on your Emergency Kit.</li>
         </ul>
 
         <h2 id="autofill">Autofill and sharing a login</h2>
         <ul>
-          <li><strong>Autofill</strong> uses a separate encrypted index of logins (and, on Android 14 and later, passkeys) that stays on the device and is unlocked with biometrics or the device passcode, so the system autofill service can work without the full vault being open. On Android, Keyvane is an Autofill service and works with Credential Manager to fill and save; on iOS and macOS it is an AutoFill credential provider that fills logins and, on iOS 26.2 and later, can also save new ones; on Mac, new passwords are added in the app.</li>
-          <li><strong>Sharing a login</strong> sends its username, password and website as plain text to the share sheet or clipboard, after a biometric check. From that point it is outside Keyvane's encryption and is as private as the app or person you shared it with.</li>
-          <li>Keyvane does not offer shared vaults today. Team sharing is planned and will be described here, with its own threat model, before it ships.</li>
+          <li><strong>Autofill</strong> uses a separate encrypted index of logins (and, on Android 14 and later, passkeys) that stays on the device and is unlocked with biometrics or the device passcode, so the system autofill service can work without the full vault being open. On Android, Keystill is an Autofill service and works with Credential Manager to fill and save; on iOS and macOS it is an AutoFill credential provider that fills logins and, on iOS 26.2 and later, can also save new ones; on Mac, new passwords are added in the app.</li>
+          <li><strong>Sharing a login</strong> sends its username, password and website as plain text to the share sheet or clipboard, after a biometric check. From that point it is outside Keystill's encryption and is as private as the app or person you shared it with.</li>
+          <li>Keystill does not offer shared vaults today. Team sharing is planned and will be described here, with its own threat model, before it ships.</li>
         </ul>
 
         <h2 id="threat-model">Threat model</h2>
-        <h3>What Keyvane protects against</h3>
+        <h3>What Keystill protects against</h3>
         <ul>
           <li><strong>A stolen or leaked vault file</strong> — from a cloud breach, a lost laptop backup or a shared drive. Without the password and Secret Key the file is unreadable, and the Secret Key makes guessing infeasible.</li>
           <li><strong>A curious or compromised storage provider</strong>, whichever you choose. Providers see an encrypted file, its size and timestamps, nothing more.</li>
@@ -160,7 +162,7 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
           <li><strong>Anything you share leaves the encryption.</strong> A login shared through the share sheet or clipboard is plain text in whatever app receives it.</li>
           <li><strong>Autofill fills what you approve.</strong> It matches logins to apps and websites, but you should still check you are on the right site before filling.</li>
           <li><strong>The breach check reveals a hash prefix.</strong> Only the first 5 characters of each password's SHA-1 hash are sent to Have I Been Pwned (k-anonymity, with padding), and only when you run the check.</li>
-          <li><strong>Malware on an unlocked device</strong> can read what you can read. Keyvane limits the window with auto-lock, clipboard clearing and screenshot blocking, but no password manager can defend an owned device.</li>
+          <li><strong>Malware on an unlocked device</strong> can read what you can read. Keystill limits the window with auto-lock, clipboard clearing and screenshot blocking, but no password manager can defend an owned device.</li>
           <li><strong>Lose both your password and your Emergency Kit</strong> and nobody can recover your vault. This is a deliberate property, not a missing feature.</li>
         </ul>
 
@@ -176,7 +178,7 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
         </ul>
 
         <h2 id="disclosure">Responsible disclosure</h2>
-        <p>If you believe you have found a security problem in the Keyvane apps, the browser extension or this website, please tell us privately first.</p>
+        <p>If you believe you have found a security problem in the Keystill apps, the browser extension or this website, please tell us privately first.</p>
         <ul>
           <li>Email <a href="mailto:security@techhigh.co.uk">security@techhigh.co.uk</a>. Include steps to reproduce, affected versions and, if you have one, a proof of concept.</li>
           <li>Machine-readable contact details are published at <a href=".well-known/security.txt"><code>/.well-known/security.txt</code></a> (RFC 9116).</li>
@@ -186,7 +188,7 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
         </ul>
         <p>An external security audit of the core library and the extension is planned before public launch. This page will link to the report.</p>
 
-        <p class="small muted">Full specification: the vault format and crypto specification (v1) in the Keyvane repository. This page is a summary and the specification takes precedence where they differ.</p>
+        <p class="small muted">Full specification: the vault format and crypto specification (v1) in the Keystill repository. This page is a summary and the specification takes precedence where they differ.</p>
       </div>
     </div>
   </main>
@@ -195,7 +197,7 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Keyvane</a>
+          <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Keystill</a>
           <p>Your keys. Your cloud. Nobody else.</p>
           <a class="by-techhigh" href="https://techhigh.co.uk/" rel="noopener"><img src="assets/techhigh-mark.svg" alt="" width="22" height="22"><span>A <strong>TechHigh</strong> product · United Kingdom</span></a>
         </div>
@@ -227,7 +229,7 @@ payload    = XChaCha20-Poly1305(JSON(VaultData), key = vaultKey, aad = "keyvane:
           </ul>
         </div>
       </div>
-      <p class="footer-legal">© 2026 TechHigh. Keyvane and the Keyvane mark are trademarks of TechHigh. No cookies, no tracking.</p>
+      <p class="footer-legal">© 2026 TechHigh. Keystill and the Keystill mark are trademarks of TechHigh. No cookies, no tracking.</p>
     </div>
   </footer>
 </body>

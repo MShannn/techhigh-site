@@ -1,4 +1,4 @@
-/* Keyvane website — the only script. No tracking, no cookies, no network calls.
+/* Keystill website — the only script. No tracking, no cookies, no network calls.
    1. Marks the document as JS-enabled so the mobile menu can collapse.
    2. Toggles the mobile navigation.
    3. Turns "Coming soon" store buttons into real links once a data-url is set. */
