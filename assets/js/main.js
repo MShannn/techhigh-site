@@ -357,7 +357,7 @@
     const endpoint = form.getAttribute("action");
     if (!endpoint) {
       const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nCompany: ${data.get("company")}\nInterest: ${data.get("interest")}\n\n${data.get("message")}`;
-      window.location.href = `mailto:hello@techhigh.co.uk?subject=${encodeURIComponent("Website enquiry: " + data.get("interest"))}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:info@jbhtechltd.com?subject=${encodeURIComponent("Website enquiry: " + data.get("interest"))}&body=${encodeURIComponent(body)}`;
       status.textContent = "Opening your email app to send the enquiry…";
       status.classList.add("ok");
       return;
@@ -372,7 +372,7 @@
       status.textContent = "Thanks, your enquiry has been sent. We'll be in touch within one working day.";
       status.classList.add("ok");
     } catch {
-      status.textContent = "Sorry, something went wrong. Please email hello@techhigh.co.uk instead.";
+      status.textContent = "Sorry, something went wrong. Please email info@jbhtechltd.com instead.";
       status.classList.add("err");
     } finally {
       btn.disabled = false;

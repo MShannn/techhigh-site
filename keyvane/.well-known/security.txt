@@ -2,7 +2,7 @@
 # Keystill is an end-to-end encrypted credential vault. We cannot read vaults;
 # please do not send vault contents, passwords or Secret Keys in a report.
 
-Contact: mailto:security@techhigh.co.uk
+Contact: mailto:info@jbhtechltd.com
 Expires: 2027-11-06T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://techhigh.co.uk/.well-known/security.txt
